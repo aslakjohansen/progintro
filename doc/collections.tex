@@ -244,8 +244,9 @@ Let's say that it turns out that what you need is not an array. We will leave se
 A \idx{map}{Map} (aka associative array) is a whole different animal. There is no meaningful order. While you can see it as a \classname{List} that is indexed by objects rather than integers, a perhaps better analogy is that it is a lookup construct; you can look up what is associated to a particular object. So, if you wish to \textsl{translate} between two sets of objects, then a map is your data structure. But there are more efficient options available if you want to iterate over (aka doing a \idx{linear scan}{Linear scan}) all the associations, keys or values. Those options include arrays, dynamic arrays and linked lists.
 
 % vs sets
+A \idx{set}{Set} is yet another completely different animal. In most data structures, the organization of the data is the point. Not so with sets. Here, \idx{membership}{Membership!In sets} is the point; is this object part of the set? Complex membership can be expressed through operations over sets.
 
 % summary
-So, first figure out what kind of representation you need. Is it a sequence, a mapping or a set. Then, if you end with a sequence, then consider how you are going to use it. That is your differentiator between the array, the \classname{List} and the \classname{LinkedList}.
+So, first figure out whether your focal point is the organization of data or membership. If it is membership, then you go with a set. Otherwise, you look into what kind of representation you need. Is it a sequence, or a mapping? Then, if you end up with a sequence, then consider how you are going to use it. That is your differentiator between the array, the \classname{List} and the \classname{LinkedList}.
 
 \exercises{collections}{Collections}
