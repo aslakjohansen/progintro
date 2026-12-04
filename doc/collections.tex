@@ -56,6 +56,7 @@ A variant of the linked list contains references both forward (like the regular 
 \subsection{Java}
 
 % java has also has a parameterized LinkedList, unlike csharp they do not try to impose a specific use of the structure, in fact it implements the same List interface (equivalent of IList) as ArrayList (equivalent of List) and this interface has a "get" method for indexing, one idea behind this is that it allows one to have parts of the code be agnostic in terms of the implementation, csharp has gone down the route of artificial restrictions instead, different tradeoffs were made
+Like \csharp, Java has a parameterized \typename{LinkedList}. But unlike \csharp, they do not try t impose a specific use of the structure. In fact, it implements the same \interfacename{List} interface (the equivalent of \interfacename{IList} in \csharp) as \typename{ArrayList} (the equivalent of the \csharp\ \typename{List}). This interface has the \methodname{get} method which is what is used for indexing. The main idea behind this is that is allows parts of the code to be written in ways that are agnostic to the particular implementation. \csharp\ instead went down the route of artificial restrictions in order to discourage potential inefficient use. Different tradeoffs were made.
 
 % Note: let's skip uml of this
 
