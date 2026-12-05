@@ -73,15 +73,15 @@ A variant of the linked list contains references both forward (like the regular 
 % operator run-through
 The instance methods fall into three categories:
 \begin{enumerate}
-  \item{High-level operations:} The \methodname{Clear} method removed all elements from a linked list. The \methodname{Contains} method tells us whether something that is equal to a specific object is present on the linked list. The \methodname{Equals} method is used for this.
-  \item{Operations on the ends:} The \methodname{AddFirst} and \methodname{AddLast} can be used to append or prepend an element to the list. The \methodname{RemoveFirst} and \methodname{RemoveLast} methods can be used to remove an element from the two ends of the list.
+  \item{High-level operations:} The \methodname{Clear} method removed all elements from a linked list. The \methodname{Contains} method tells us whether something that is equal to a specific object is present on the linked list. The \idx{\methodname{Equals} method}{Equals method@\methodname{Equals}} method method is used for this.
+  \item{Operations on the ends:} The \methodname{AddFirst} and \methodname{AddLast} can be used to \idx{append}{Append} or \idx{prepend}{Prepend} an element to the list. The \methodname{RemoveFirst} and \methodname{RemoveLast} methods can be used to remove an element from the two ends of the list.
   \item{Operations for locating objects:} The \methodname{Find} and \methodname{FindLast} methods looks up the chain link (called a \typename{LinkedListNode}) that contain an object that is equal to its argument. The difference between the two methods is whether it starts the search from the beginning (\methodname{Find}) or the end (\methodname{FindLast}) of the sequence. This especially matters if there are multiple matches. Then, the two methods will produce different results.
   \item{Operations on chain links:} The \methodname{AddBefore} and \methodname{AddAfter} \say{sews in} a new chain link before or after a specific chain link.
-  \item{Production of enumerator:} The \methodname{GetEnumerator} method returns an enumerator that a \keywordname{foreach} loop needs for iterating through all elements.
+  \item{Production of enumerator:} The \methodname{GetEnumerator} method returns an \idx{enumerator}{Enumerator} that a \idx{\keywordname{foreach} loop}{foreach loop@\keywordname{foreach} loop} needs for iterating through all elements.
 \end{enumerate}
 
 % note on insert operations
-Note that all add operations return a \typename{LinkedListNode} that we can use as a reference point to insert more element around.
+Note that all add operations return a \typename{LinkedListNode} that we can use as a reference point to insert more elements around.
 
 % properties: Count, First, Last
 On top of this, any \typename{LinkedList} has three properties. The \propertyname{Count} property holds the length of the list. The \propertyname{First} and \propertyname{Last} properties holds references to the first and last chain link.
