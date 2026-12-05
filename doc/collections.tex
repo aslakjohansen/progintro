@@ -53,11 +53,11 @@ A variant of the linked list contains references both forward (like the regular 
 
 \subsection{Use Cases}
 
-% iteration
-A doubly linked list, just as a regular linked list, a dynamic array and a regular array represent sequences of data. One of the most common operation is to perform some operation on each element in that sequence. Linked lists (doubly as well as regular) are slower in this respect as the elements are not laid out contiguously in memory and thus don't exhibit the spatial locality that the processor cache rely on for hiding memory latency.
-
 % indexing (reads and writes)
 Since every element has a specific position in the sequence, it can be referenced through an index. Furthermore, as the links goes both ways, it can be indexed from both ends. However, just as it was the case with the dynamic array, as elements are added and removed the following indices are affected. And if we index from the end, then the preceding indices are affected. In an array (regular as well as dynamic), the cost of looking up the element at a specific position is fixed; a simple calculation and a memory access. This is fairly cheap. For a linked list, that cost depends on the index. For every reference we need to follow to locate the relevant chain link we need to do a trivial calculation and a memory access. Accordingly, if we want to look up element 100, then that operation is approximately 100 times more expensive in a linked list as it is in an array.
+
+% iteration
+A doubly linked list, just as a regular linked list, a dynamic array and a regular array represent sequences of data. One of the most common operation is to perform some operation on each element in that sequence. Linked lists (doubly as well as regular) are slower in this respect as the elements are not laid out contiguously in memory and thus don't exhibit the spatial locality that the processor cache rely on for hiding memory latency.
 
 % inserts and removals
 
