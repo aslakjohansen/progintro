@@ -1,0 +1,33 @@
+\begin{center}
+  \begin{tikzpicture}[remember picture]
+    \begin{umlinterface}{IEnumerable}{IEnumerable<T>}{anchor=north,minimum width=58mm}{0,0}{0}{1}
+      \publicMethod{0}{IEnumerable<T>}{GetEnumerator}{}
+    \end{umlinterface}
+    
+    \begin{umlclass}{LinkedList}{LinkedList<T>}{anchor=north,minimum width=86mm}{[yshift=-1cm]IEnumerable.south}{0}{11}
+      \publicMethod{0}{void}{Clear}{}
+      \publicMethod{1}{bool}{Contains}{T}
+      
+      \publicMethod{2}{LinkedListNode<T>}{AddFirst}{T}
+      \publicMethod{3}{LinkedListNode<T>}{AddLast}{T}
+      \publicMethod{4}{void}{RemoveFirst}{}
+      \publicMethod{5}{void}{RemoveLast}{}
+      
+      \publicMethod{6}{LinkedListNode<T>?}{Find}{T}
+      \publicMethod{7}{LinkedListNode<T>?}{FindLast}{T}
+      
+      \publicMethod{8}{LinkedListNode<T>}{AddAfter}{LinkedListNode<T>, T}
+      \publicMethod{9}{LinkedListNode<T>}{AddBefore}{LinkedListNode<T>, T}
+      \publicMethod{10}{IEnumerator<T>}{GetEnumerator}{}
+    \end{umlclass}
+    
+    \begin{umlclass}{Object}{Object}{anchor=west,minimum width=42mm}{[xshift=1cm]LinkedList.east}{0}{1}
+      \publicMethod{0}{bool}{Equals}{Object?}
+    \end{umlclass}
+    
+    \draw[knows] (LinkedList)
+              -- (Object);
+    \draw[implements] (LinkedList)
+                   -- (IEnumerable);
+  \end{tikzpicture}
+\end{center}
