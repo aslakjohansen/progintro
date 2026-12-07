@@ -183,7 +183,7 @@ It is time to look into how sets are implemented in \csharp. Here, the \defi{\in
 The instance methods fall into three categories:
 \begin{enumerate}
   \descitem{Single element operations:} The \methodname{Add} methods makes sure that an object is in a set. It returns whether it had to be added. The \methodname{Clear} method removes all objects from a set. The \methodname{Contains} method tests whether an object is in the set.
-  \descitem{Inter-collection test operations:} The \methodname{IsSubsetOf}, \methodname{IsSupersetOf} and \methodname{Overlaps} methods tests whether the object the method is called on is a subset of, a superset of or has overlap with another set. The parameter to these methods is an \interfacename{IEnumerable}. As covered in section \ref{sec:collections:framework}, \interfacename{ISet} implements \interfacename{IEnumerable}. Accordingly, sets can be compared not only with sets, but with a larger number of \idx{collections}{Collection}.
+  \descitem{Inter-collection test operations:} The \methodname{IsSubsetOf}, \methodname{IsSupersetOf} and \methodname{Overlaps} methods tests whether the object the method is called on is a subset of, a superset of or has overlap with another set. The parameter to these methods is an \interfacename{IEnumerable}. As covered in section \ref{sec:collections:hierarchy}, \interfacename{ISet} implements \interfacename{IEnumerable}. Accordingly, sets can be compared not only with sets, but with a larger number of \idx{collections}{Collection}.
   \descitem{Inter-collection operations:} The \methodname{IntersectionWith}, \methodname{UnionWith} and \methodname{ExceptWith} methods calculates the intersection, union and difference with another collection.
 \end{enumerate}
 
@@ -253,15 +253,15 @@ Note how both \idx{hash sets}{Hash set} and \idx{hash tables}{Hash table} rely o
 % corollary
 Because of this, if you \idx{override}{Override} \methodname{Equals} and intend to at one point place objects of this type in a hash set or use it as a key in a hash map, it is \idx{critical}{Criticality} to also override \methodname{GetHashCode}. Because you never know how your class is going to be used in the future, it is considered \idx{bad practice}{Practice!Bad} to not also override \methodname{GetHashCode}. Because of this, the \csharp\ \idx{compiler}{Compiler} will \idx{emit}{Emitting!Warning} a \idx{warning}{Warning} if \methodname{Equals} is overridden but \methodname{GetHashCode} is not. This is a \idx{hidden contract}{Contract!Hidden}, and \idx{violating}{Violation} it leads to \idx{silent}{Silent failure} \idx{runtime}{Runtime} \idx{failures}{Failure}.
 
-\section{Collection Framework}
-\label{sec:collections:framework}
+\section{Collection Hierarchy}
+\label{sec:collections:hierarchy}
 
 % intro
 
 \begin{figure}[tbp]
-  \input{figs/collections_framework.tex}
-  \caption{Overview of the collections framework.}
-  \label{fig:collections:framework}
+  \input{figs/collections_hierarchy.tex}
+  \caption{Overview of the collections hierarchy.}
+  \label{fig:collections:hierarchy}
 \end{figure}
 
 % step through abstractions
