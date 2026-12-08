@@ -18,14 +18,14 @@ Of course, instead of having a per-customer array with one element per product o
 % the growth and recession approach
 The solution is to introduce an \idx{abstraction}{Abstraction}; an object that holds a \idx{reference}{Reference} to the array, the \idx{capacity}{Array!Capacity} of that array and the \say{fill} of that array. This is illustrated in figure \ref{fig:collections:dynarray}. The guarantee is that at any point in time, any index below the fill will contain a valid entry. So, if a customer has two different items in their shopping cart, then the fill will be 2 and the first two elements of the array will represent these two \classname{Sale} items. The capacity (i.e., the length of the array) will always be at least the same as the fill. If the capacity is equal to the fill at a time when the customer wants to add a new item, then we cannot increase the fill without exceeding the capacity. That triggers a process of \defi{growing}{Array!Growth} the array. This is accomplished by \idx{migrating}{Migration} the current contents of the array to a new array of a larger size. Once that process is completed the reference to the array is updated to refer to the new copy, the capacity is updated and the insert operation can complete. Similarly, if the customer removes enough items from their basket for the \defi{utilization}{Utilization} (read: fill per capacity) to drop below some value, a \defi{recession}{Array!Recession} is \idx{triggered}{Trigger}. It works in much the same way as when we grew the array, only this time the new array is smaller than the old one.
 
-% algorithm
-
 % figure
 \begin{figure}[tbp]
   \input{figs/collections_dynarray.tex}
   \caption{Structure of a dynamic array.}
   \label{fig:collections:dynarray}
 \end{figure}
+
+% algorithm
 
 % models of growth rate
 
