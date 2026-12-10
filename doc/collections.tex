@@ -32,6 +32,7 @@ The solution is to introduce an \idx{abstraction}{Abstraction}; an object that h
 \subsection{\csharp}
 
 \subsubsection{Enumerators}
+\label{collections:dynarray:enumerator}
 
 % intro the foreach loop: template for while loop
 
@@ -273,10 +274,10 @@ In this chapter, we have covered four different types of collections. With the e
 
 % step through abstractions
 \begin{enumerate}
-  \descitem{Enumeration:}
-  \descitem{Collection:}
-  \descitem{Application-Specific Interface:}
-  \descitem{Implementation}
+  \descitem{Enumeration:} Provides the ability to enumerate each element and to step through them as described in section \ref{collections:dynarray:enumerator}.
+  \descitem{Collection:} Provides concept-generic abilities. This is rarely the right level of abstraction to operate at.
+  \descitem{Concept-Specific Interface:} For most concepts -- dynamic array, map and set -- there is an interface that defines how we interact with a concrete implementation of this concept. Through polymorphism, this allows us to work with a specific of these concepts without knowing which particular implementation that lies underneath. \classname{LinkedList} does not have a matching interface. So far, I have not come across a good reason for this.
+  \descitem{Concept-Specific Implementation:} These are the concrete implementations. There can be many different implementations of a specific concept. In this book, we only look into one of each.
 \end{enumerate}
 
 \section{Picking the Right Data Structure}
