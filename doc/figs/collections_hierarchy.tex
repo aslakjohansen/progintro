@@ -20,9 +20,14 @@
       |-|/.default=0.5,
     }
     
-    \begin{umlinterface}{IEnumerable}{IEnumerable<T>}{anchor=north,minimum width=\width}{0,0}{0}{0}
+    \begin{umlinterface}{IEnumerable}{IEnumerable<T>}{anchor=north,minimum width=\width+3cm}{0,0}{0}{1}
+      \publicMethod{0}{IEnumerator<T>}{GetEnumerator}{}
     \end{umlinterface}
-    \begin{umlinterface}{ICollection}{ICollection<T>}{anchor=north,minimum width=\width}{[yshift=-\spacing]IEnumerable.south}{0}{0}
+    \begin{umlinterface}{ICollection}{ICollection<T>}{anchor=north,minimum width=\width+3cm}{[yshift=-\spacing]IEnumerable.south}{0}{4}
+      \publicMethod{0}{void}{Add}{T}
+      \publicMethod{1}{void}{Clear}{}
+      \publicMethod{2}{bool}{Contains}{T}
+      \publicMethod{3}{bool}{Remove}{T}
     \end{umlinterface}
     
     \begin{umlinterface}{IDictionary}{IDictionary<T>}{anchor=north west,minimum width=\width}{[yshift=-2*\spacing,xshift=\spacing/2]ICollection.south}{0}{0}
