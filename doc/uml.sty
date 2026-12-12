@@ -45,6 +45,36 @@
 % args:
 % - 1: id modifier (default: empty)
 % - 2: name
+% - 3: index
+% - 4: field name,headerHeight
+% - 5: field type
+% - 6: visibility modifier
+% - 7: header height
+\newcommand{\@visibleProperty}[7]{
+  \node[minimum height=\@scale*\@fieldHeight,anchor=north west]
+    (#2 #4 #1)
+    at ([yshift=\@scale*(-#7-1*\@border-#3*\@fieldHeight),xshift=\@scale*(\@border)]#2.north west)
+    {\scalebox{\@scale}{\texttt{#6 <<property>> #4 : #5}}}
+  ;
+}
+\newcommand{\@visibleReadProperty}[7]{
+  \node[minimum height=\@scale*\@fieldHeight,anchor=north west]
+    (#2 #4 #1)
+    at ([yshift=\@scale*(-#7-1*\@border-#3*\@fieldHeight),xshift=\@scale*(\@border)]#2.north west)
+    {\scalebox{\@scale}{\texttt{#6 <<read-property>> #4 : #5}}}
+  ;
+}
+\newcommand{\@visibleWriteProperty}[7]{
+  \node[minimum height=\@scale*\@fieldHeight,anchor=north west]
+    (#2 #4 #1)
+    at ([yshift=\@scale*(-#7-1*\@border-#3*\@fieldHeight),xshift=\@scale*(\@border)]#2.north west)
+    {\scalebox{\@scale}{\texttt{#6 <<write-property>> #4 : #5}}}
+  ;
+}
+
+% args:
+% - 1: id modifier (default: empty)
+% - 2: name
 % - 3: field count
 % - 4: index
 % - 5: return type
@@ -128,6 +158,30 @@
   % args:
   % - 1: id modifier (default: empty)
   % - 2: index
+  % - 3: field name,
+  % - 4: field type
+  \newcommand{\publicProperty}[4][]{
+    \@visibleProperty{##1}{#1}{##2}{##3}{##4}{+}{\@headerHeight}
+  }
+  \newcommand{\protectedProperty}[4][]{
+    \@visibleProperty{##1}{#1}{##2}{##3}{##4}{\%}{\@headerHeight}
+  }
+  \newcommand{\publicReadProperty}[4][]{
+    \@visibleReadProperty{##1}{#1}{##2}{##3}{##4}{+}{\@headerHeight}
+  }
+  \newcommand{\protectedReadProperty}[4][]{
+    \@visibleReadProperty{##1}{#1}{##2}{##3}{##4}{\%}{\@headerHeight}
+  }
+  \newcommand{\publicWriteProperty}[4][]{
+    \@visibleReadProperty{##1}{#1}{##2}{##3}{##4}{+}{\@headerHeight}
+  }
+  \newcommand{\protectedWriteProperty}[4][]{
+    \@visibleReadProperty{##1}{#1}{##2}{##3}{##4}{\%}{\@headerHeight}
+  }
+  
+  % args:
+  % - 1: id modifier (default: empty)
+  % - 2: index
   % - 3: return type
   % - 4: method name
   % - 5: parameter list
@@ -170,6 +224,30 @@
   }
   \newcommand{\privateField}[4][]{
     \@visibleField{##1}{#1}{##2}{##3}{##4}{-}{(\@headerHeight*2/3+\@subHeaderHeight)}
+  }
+  
+  % args:
+  % - 1: id modifier (default: empty)
+  % - 2: index
+  % - 3: field name,
+  % - 4: field type
+  \newcommand{\publicProperty}[4][]{
+    \@visibleProperty{##1}{#1}{##2}{##3}{##4}{+}{(\@headerHeight*2/3+\@subHeaderHeight)}
+  }
+  \newcommand{\protectedProperty}[4][]{
+    \@visibleProperty{##1}{#1}{##2}{##3}{##4}{\%}{(\@headerHeight*2/3+\@subHeaderHeight)}
+  }
+  \newcommand{\publicReadProperty}[4][]{
+    \@visibleReadProperty{##1}{#1}{##2}{##3}{##4}{+}{(\@headerHeight*2/3+\@subHeaderHeight)}
+  }
+  \newcommand{\protectedReadProperty}[4][]{
+    \@visibleReadProperty{##1}{#1}{##2}{##3}{##4}{\%}{(\@headerHeight*2/3+\@subHeaderHeight)}
+  }
+  \newcommand{\publicWriteProperty}[4][]{
+    \@visibleWriteProperty{##1}{#1}{##2}{##3}{##4}{+}{(\@headerHeight*2/3+\@subHeaderHeight)}
+  }
+  \newcommand{\protectedWriteProperty}[4][]{
+    \@visibleWriteProperty{##1}{#1}{##2}{##3}{##4}{\%}{(\@headerHeight*2/3+\@subHeaderHeight)}
   }
   
   % args:
@@ -218,6 +296,30 @@
   }
   \newcommand{\privateField}[4][]{
     \@visibleField{##1}{#1}{##2}{##3}{##4}{-}{(\@headerHeight*2/3+\@subHeaderHeight)}
+  }
+  
+  % args:
+  % - 1: id modifier (default: empty)
+  % - 2: index
+  % - 3: field name,
+  % - 4: field type
+  \newcommand{\publicProperty}[4][]{
+    \@visibleProperty{##1}{#1}{##2}{##3}{##4}{+}{(\@headerHeight*2/3+\@subHeaderHeight)}
+  }
+  \newcommand{\protectedProperty}[4][]{
+    \@visibleProperty{##1}{#1}{##2}{##3}{##4}{\%}{(\@headerHeight*2/3+\@subHeaderHeight)}
+  }
+  \newcommand{\publicReadProperty}[4][]{
+    \@visibleReadProperty{##1}{#1}{##2}{##3}{##4}{+}{(\@headerHeight*2/3+\@subHeaderHeight)}
+  }
+  \newcommand{\protectedReadProperty}[4][]{
+    \@visibleReadProperty{##1}{#1}{##2}{##3}{##4}{\%}{(\@headerHeight*2/3+\@subHeaderHeight)}
+  }
+  \newcommand{\publicWriteProperty}[4][]{
+    \@visibleWriteProperty{##1}{#1}{##2}{##3}{##4}{+}{(\@headerHeight*2/3+\@subHeaderHeight)}
+  }
+  \newcommand{\protectedWriteProperty}[4][]{
+    \@visibleWriteProperty{##1}{#1}{##2}{##3}{##4}{\%}{(\@headerHeight*2/3+\@subHeaderHeight)}
   }
   
   % args:
