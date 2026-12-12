@@ -1,0 +1,31 @@
+\begin{center}
+  \begin{tikzpicture}[remember picture]
+    \begin{umlinterface}{IEnumerable}{IEnumerable<T>}{anchor=north,minimum width=58mm}{0,0}{0}{1}
+      \publicMethod{0}{IEnumerator<T>}{GetEnumerator}{}
+    \end{umlinterface}
+    
+    \begin{umlinterface}{IList}{IList<T>}{anchor=north,minimum width=58mm}{[yshift=-1cm]IEnumerable.south}{2}{4}
+      \publicReadProperty{0}{Count}{int}
+      \publicProperty{1}{[]}{T}
+      \publicMethod{0}{void}{Sort}{}
+      \publicMethod{1}{void}{Sort}{Comparer<T>}
+      \publicMethod{2}{void}{RemoveAt}{int}
+      \publicMethod{3}{void}{InsertAt}{int, T}
+    \end{umlinterface}
+    
+    \begin{umlclass}{List}{List<T>}{anchor=north,minimum width=58mm}{[yshift=-1cm]IList.south}{1}{0}
+      \publicProperty{0}{Capacity}{int}
+    \end{umlclass}
+    
+    \begin{umlclass}{Object}{Object}{anchor=west,minimum width=42mm}{[xshift=1cm]List.east}{0}{1}
+      \publicMethod{0}{bool}{Equals}{Object?}
+    \end{umlclass}
+    
+    \draw[knows] (List)
+              -- (Object);
+    \draw[implements] (List)
+                   -- (IList);
+    \draw[implements] (IList)
+                   -- (IEnumerable);
+  \end{tikzpicture}
+\end{center}
