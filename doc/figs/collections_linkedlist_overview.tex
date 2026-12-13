@@ -25,8 +25,16 @@
       \publicMethod{0}{bool}{Equals}{Object?}
     \end{umlclass}
     
+    \begin{umlclass}{IEnumerator}{IEnumerator<T>}{anchor=west,minimum width=50mm}{$(Object.north west)!(IEnumerable.east)!(Object.south west)$}{1}{2}
+      \publicReadProperty{0}{Current}{T}
+      \publicMethod{0}{bool}{MoveNext}{}
+      \publicMethod{1}{void}{Reset}{}
+    \end{umlclass}
+    
     \draw[knows] (LinkedList)
               -- (Object);
+    \draw[knows] (IEnumerable)
+              -- (IEnumerator);
     \draw[implements] (LinkedList)
                    -- (IEnumerable);
   \end{tikzpicture}
