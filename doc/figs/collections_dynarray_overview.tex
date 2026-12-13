@@ -17,12 +17,20 @@
       \publicProperty{0}{Capacity}{int}
     \end{umlclass}
     
+    \begin{umlclass}{IEnumerator}{IEnumerator<T>}{anchor=west,minimum width=54mm}{[xshift=1cm]IEnumerable.east}{1}{2}
+      \publicReadProperty{0}{Current}{T}
+      \publicMethod{0}{bool}{MoveNext}{}
+      \publicMethod{1}{void}{Reset}{}
+    \end{umlclass}
+    
     \begin{umlclass}{Object}{Object}{anchor=west,minimum width=42mm}{[xshift=1cm]List.east}{0}{1}
       \publicMethod{0}{bool}{Equals}{Object?}
     \end{umlclass}
     
     \draw[knows] (List)
               -- (Object);
+    \draw[knows] (IEnumerable)
+              -- (IEnumerator);
     \draw[implements] (List)
                    -- (IList);
     \draw[implements] (IList)
