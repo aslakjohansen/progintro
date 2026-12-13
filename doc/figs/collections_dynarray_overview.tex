@@ -23,12 +23,6 @@
       \publicMethod{1}{void}{Reset}{}
     \end{umlclass}
     
-    \begin{umlclass}{Object}{Object}{anchor=west,minimum width=42mm}{[xshift=1cm]List.east}{0}{1}
-      \publicMethod{0}{bool}{Equals}{Object?}
-    \end{umlclass}
-    
-    \draw[knows] (List)
-              -- (Object);
     \draw[knows] (IEnumerable)
               -- (IEnumerator);
     \draw[implements] (List)
