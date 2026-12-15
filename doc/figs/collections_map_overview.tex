@@ -1,0 +1,23 @@
+\begin{center}
+  \begin{tikzpicture}[remember picture]
+    \begin{umlinterface}{IDictionary}{IDictionary<TKey,TValue>}{anchor=north,minimum width=70mm}{0,0}{2}{2}
+      \publicProperty{0}{[]}{T}
+      \publicReadProperty{1}{Keys}{ICollection<TKey>}
+      \publicMethod{0}{bool}{ContainsKey}{TKey}
+      \publicMethod{1}{bool}{Remove}{TKey}
+    \end{umlinterface}
+    
+    \begin{umlclass}{Dictionary}{Dictionary<TKey,TValue>}{anchor=north,minimum width=58mm}{[yshift=-1cm]IDictionary.south}{0}{0}
+    \end{umlclass}
+    
+    \begin{umlclass}{Object}{Object}{anchor=west,minimum width=42mm}{[xshift=2cm]Dictionary.east}{0}{2}
+      \publicMethod{0}{bool}{Equals}{Object?}
+      \publicMethod{1}{int}{GetHashCode}{}
+    \end{umlclass}
+    
+    \draw[knows] (Dictionary)
+              -- (Object);
+    \draw[implements] (Dictionary)
+                   -- (IDictionary);
+  \end{tikzpicture}
+\end{center}
