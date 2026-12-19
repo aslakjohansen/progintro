@@ -43,7 +43,7 @@ The \csharp\ version of a dynamic array is called a parameterized type called \c
 \end{figure}
 
 % removal and insertion
-
+An element can be inserted at a specific position with the \methodname{InsertAt} method. This causes every element at the index of insertion or later to be shifted one position forward. No position is overwritten in the process. Similarly, the element at a specific position can be removed with the \methodname{RemoveAt} method. This causes every element beyond the index of removal to be shifted back. No gaps in the index sequence is produced in the process.
 
 % sorting
 The two \methodname{Sort} methods of the \interfacename{IList} interface sort the list. That is, it orders the elements from \say{smallest} to \say{largest}. This is a much more complicated topic than one might immediately think. We dedicate chapter \ref{sec:sorting} to this subject.
