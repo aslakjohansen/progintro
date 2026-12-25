@@ -58,6 +58,16 @@ The two \methodname{Sort} methods of the \interfacename{IList} interface \idx{so
 % figure: side by side (foreach vs while)
 \begin{figure}[tbp]
   % source for testing: ../src/csharp/collections/foreach
+  \begin{subfigure}[b]{0.60\textwidth}
+    \inputminted[firstline=2,lastline=11,fontsize=\small,highlightlines={7-9}]{csharp}{../src/csharp/collections/foreach/Program.cs}
+    \caption{Iteration using explicit enumerator.}
+    \label{fig:collections:dynarray:enumerator:explicit}
+  \end{subfigure}
+  \begin{subfigure}[b]{0.40\textwidth}
+    \inputminted[firstline=15,lastline=24,fontsize=\small,highlightlines={21}]{csharp}{../src/csharp/collections/foreach/Program.cs}
+    \caption{Iteration using implicit enumerator.}
+    \label{fig:collections:dynarray:enumerator:implicit}
+  \end{subfigure}
   \caption{Implementing a \keywordname{foreach} loop.}
   \label{fig:collections:dynarray:enumerator}
 \end{figure}
