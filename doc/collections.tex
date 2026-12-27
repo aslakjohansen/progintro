@@ -51,8 +51,10 @@ The two \methodname{Sort} methods of the \interfacename{IList} interface \idx{so
 \subsubsection{Enumerators}
 \label{collections:dynarray:enumerator}
 
-% intro the foreach loop: template for while loop
-In this section, we will -- as promised -- revisit syntax \ref{syntax:data:foreach}.
+% intro the foreach loop
+In this section, we will -- as promised in section \ref{sec:primdata:sequence:foreach} -- revisit the \defi{\keywordname{foreach} loop}{foreach loop@\keywordname{foreach} loop} behind syntax \ref{syntax:data:foreach}. Why the wait? Well, the underlying mechanics operate at a fairly high level of abstraction. An enumerator is employed to govern how the loop steps through the elements of the collection. Here, the term \say{collection} is used as a colloquial reference to any \interfacename{ICollection} object. These all have an implementation of \interfacename{IEnumerable} which is where we get the enumerator from.
+
+% template for while loop
 
 % figure: side by side (foreach vs while)
 \begin{figure}[tbp]
