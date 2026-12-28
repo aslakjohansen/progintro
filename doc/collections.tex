@@ -98,7 +98,7 @@ In this case, we see that it manages to print out the two first elements, and th
 \subsubsection{Separation of \interfacename{IEnumerable} and \interfacename{IEnumerator}}
 
 % why have IEnumerator be separate from IEnumerable?
-Why have the \interfacename{IEnumerable} interface be separate from the \interfacename{IEnumerator} interface? It seems like an overly complicated design, but we gain something from that complication. What we gain is the ability to nest \keywordname{foreach} loops. Remember how the \propertyname{Current} property of the enumerator kept track of the loop progress? That progress is tied to an enumerator object (of type \interfacename{IEnumerator}). Decoupling this from (i.e., not having it in the context of) the collection allows us to operate multiple independent of these. Without that decoupling, two nested loops would in essence share a context and interfere with each others progress.
+Why have the \interfacename{IEnumerable} interface be separate from the \interfacename{IEnumerator} interface? It seems like an overly complicated \idx{design}{Design}, but we gain something from that complication. What we gain is the ability to \idx{nest}{Nesting} \keywordname{foreach} loops. Remember how the \propertyname{Current} property of the enumerator kept track of the loop progress? That progress is tied to an enumerator object (of type \interfacename{IEnumerator}). \idx{Decoupling}{Coupling} this from (i.e., not having it in the context of) the collection allows us to operate multiple independent of these. Without that decoupling, two nested loops would in essence share a context and interfere with each others progress.
 
 \section{Doubly Linked Lists}
 \label{collections:linkedlist}
