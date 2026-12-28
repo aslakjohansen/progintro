@@ -322,7 +322,10 @@ In \csharp, maps are called dictionaries, and the most commonly used one is a ha
 % cover functionality
 On top of that, it exposes the following functionality:
 \begin{itemize}
-  \descitem{}
+  \descitem{A indexing property:} The \propertyname{[]} property allows for assigning values to keys and for looking up values assigned to keys. This works just as indexing of arrays does.
+  \descitem{A property for extraction the keys as a collection:} Reading from the \propertyname{Keys} property creates a new object that implements the \interfacename{ICollection} interface and holds a copy of the keys present in the dictionary at extraction time. Note that we don't know the actual type of the object returned. All we know is that it satisfies the \interfacename{ICollection} interface. This allows for different implementations of the standard library (or for one to change over time).
+  \item A \methodname{ContainsKey} method for checking whether a specific key is associated with a value in this dictionary.
+  \item A \methodname{Remove} method for making sure that no association exists for a specific key. This returns whether it removed an association.
 \end{itemize}
 
 \subsection{Elixir}
