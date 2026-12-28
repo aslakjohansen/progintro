@@ -262,6 +262,7 @@ In \idx{Python}{Python programming language}, set operations are \defi{non-destr
 \inputminted[]{pycon}{../src/python/collections/sets/repl_version.txt}
 
 \subsection{Elixir}
+\label{collections:sets:elixir}
 
 %% it is based on erlang maps which are tree structures. A 'put operation will generate a new root and reuse as much as possible. This can be accomplished because the datastructure is immutable
 In \idx{Elixir}{Elixir programming language}, all types of data are immutable. Sets are implemented as tree structures. Adding an element to such a tree set will generate a new root, and reuse as much of the existing structure as possible. This effectively creates a new set while reusing most of the space used for the original.
@@ -329,6 +330,8 @@ On top of that, it exposes the following functionality:
 \end{itemize}
 
 \subsection{Elixir}
+
+While maps in Elixir associates keys with values and has very similar properties, the implementation is very different from the one from \csharp\ that we have just covered. This implementation is very similar to the Elixir implementation of sets from section \ref{collections:sets:elixir}.
 
 \section{The Hidden Contract}
 
