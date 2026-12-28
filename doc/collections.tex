@@ -310,7 +310,7 @@ The most common implementation of a map is that of a \defi{hash table}{Hash tabl
 \subsection{\csharp}
 
 % intro
-In \csharp, maps are called dictionaries, and the most commonly used one is a hash table. As such, it provides all the functionality that you would expect from a hash table. In this book, we will focus on the functionality presented in figure \ref{fig:collections:map:overview}. As a \classname{Dictionary} uses the same hashing process as \classname{Set} for organizing data, it has to know about the \methodname{GetHashCode} and \methodname{Equals} methods of \classname{Object}.
+In \csharp, maps are called dictionaries, and the most commonly used one is a \idx{hash table}{Hash table}. As such, it provides all the functionality that you would expect from a hash table. In this book, we will focus on the functionality presented in figure \ref{fig:collections:map:overview}. As a \classname{Dictionary} uses the same \idx{hashing}{Hashing} process as \classname{Set} for organizing data, it has to know about the \methodname{GetHashCode} and \methodname{Equals} methods of \classname{Object}.
 
 % figure
 \begin{figure}[tbp]
@@ -322,8 +322,8 @@ In \csharp, maps are called dictionaries, and the most commonly used one is a ha
 % cover functionality
 On top of that, it exposes the following functionality:
 \begin{itemize}
-  \descitem{A indexing property:} The \propertyname{[]} property allows for assigning values to keys and for looking up values assigned to keys. This works just as indexing of arrays does.
-  \descitem{A property for extraction the keys as a collection:} Reading from the \propertyname{Keys} property creates a new object that implements the \interfacename{ICollection} interface and holds a copy of the keys present in the dictionary at extraction time. Note that we don't know the actual type of the object returned. All we know is that it satisfies the \interfacename{ICollection} interface. This allows for different implementations of the standard library (or for one to change over time).
+  \descitem{A indexing property:} The \propertyname{[]} property allows for assigning values to \idx{keys}{Key} and for looking up values assigned to keys. This works just as indexing of arrays does.
+  \descitem{A property for extraction the keys as a collection:} \idx{Reading}{Read operation!On property} from the \propertyname{Keys} property creates a new object that implements the \interfacename{ICollection} interface and holds a copy of the keys present in the dictionary at extraction time. Note that we don't know the \idx{actual type}{Type!Actual} of the object returned. All we know is that it \idx{satisfies}{Satisfiability} the \interfacename{ICollection} interface. This allows for different implementations of the \idx{standard library}{Standard library} (or for one to change over time).
   \item A \methodname{ContainsKey} method for checking whether a specific key is associated with a value in this dictionary.
   \item A \methodname{Remove} method for making sure that no association exists for a specific key. This returns whether it removed an association.
 \end{itemize}
