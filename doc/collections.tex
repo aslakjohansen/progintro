@@ -309,12 +309,21 @@ The most common implementation of a map is that of a \defi{hash table}{Hash tabl
 
 \subsection{\csharp}
 
+% intro
+In \csharp, maps are called dictionaries, and the most commonly used one is a hash table. As such, it provides all the functionality that you would expect from a hash table. In this book, we will focus on the functionality presented in figure \ref{fig:collections:map:overview}. As a \classname{Dictionary} uses the same hashing process as \classname{Set} for organizing data, it has to know about the \methodname{GetHashCode} and \methodname{Equals} methods of \classname{Object}.
+
 % figure
 \begin{figure}[tbp]
   \input{figs/collections_map_overview.tex}
   \caption{Overview of \classname{Dictionary} relations.}
   \label{fig:collections:map:overview}
 \end{figure}
+
+% cover functionality
+On top of that, it exposes the following functionality:
+\begin{itemize}
+  \descitem{}
+\end{itemize}
 
 \subsection{Elixir}
 
