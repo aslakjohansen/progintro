@@ -1,0 +1,6 @@
+$ dotnet run
+0
+1
+Unhandled exception. System.InvalidOperationException: Collection was modified; enumeration operation may not execute.
+   at System.Collections.Generic.List`1.Enumerator.MoveNext()
+   at Program.<Main>$(String[] args) in /home/aslak/vcs/git/progintro/src/csharp/collections/dynarray_modification/Program.cs:line 6

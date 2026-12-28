@@ -76,12 +76,21 @@ The \keywordname{foreach} loop from the highlighted line of figure \ref{fig:coll
 \subsubsection{Collection Modification During Enumeration}
 
 % why is it important to know how foreach is implemented?
+Why do we even care how the \keywordname{foreach} loop functions? We care because the \keywordname{foreach} loop comes with pitfalls, and we need to inform our understanding in order to avoid them without relying on pure memorization.
+
+Take the code from figure \ref{fig:collections:dynarray:enumerator:modification}. It contains logic at a fairly high level of abstraction and it appears to be readable: we create a list of 3 elements, print them out and removes the second element. It even builds cleanly. We get no hints of what we are about to experience when we try to execute the code:
 
 \begin{figure}[tbp]
   \inputminted{csharp}{../src/csharp/collections/dynarray_modification/Program.cs}
   \caption{Modification of a collection during enumeration.}
   \label{fig:collections:dynarray:enumerator:modification}
 \end{figure}
+
+\inputminted{console}{../src/csharp/collections/dynarray_modification/stdouterr.txt}
+
+No one could have seen that coming \ldots\ without an understanding of how the \keywordname{foreach} loop works. Abstractions are in place to help us and to make our lives easier, but they don't allow us to completely leave our brains behind.
+
+In this case, we see that it manages to print out the two first elements, and then it dies from an uncaught exception. Remember from figure \ref{fig:collections:dynarray:enumerator:explicit} how that \keywordname{foreach} loop is actually implemented? The enumerator holds -- through its index -- a reference to the current element. This is how it keeps track of the progress. When the dynamic array is modified through insertion or deletion, all indices after the point of modification are shifted and the enumerator has no mechanism of keeping track of this. A mechanism is in place to detect the situation though, and when detected it chooses to bail instead of proceeded into potentially dangerous undefined behavior. When modifying a collection that is under enumeration, you should expect the enumerator to throw this exception!
 
 \subsubsection{Separation of \interfacename{IEnumerable} and \interfacename{IEnumerator}}
 
