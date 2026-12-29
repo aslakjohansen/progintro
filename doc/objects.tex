@@ -6,7 +6,7 @@ Many languages use structs for organizing data. It is convenient to pass a refer
 
 % example[rectangle]: reference as parameter to functions associated with a struct
 \begin{figure}[tbp]
-  \inputminted[fontsize=\footnotesize]{csharp}{../src/csharp/rectangle/Rectangle.cs}
+  \inputminted[fontsize=\footnotesize]{csharp}{../src/csharp/objects/rectangle/Rectangle.cs}
   \caption{Implementation of a \classname{Rectangle} using structs.}
   \label{fig:objects:rectangle:lib}
 \end{figure}
@@ -20,8 +20,14 @@ Note how all the functions have names that start with \funcname{rectangle\_} and
 Sometimes, \idx{syntax}{Syntax} is added to a language in order to make common operations more paletable. Such syntax is called \defi{syntactic sugar}{Syntactic sugar}. It provides little to no functional benefit, but does make routine work a little more enjoyable.
 
 % methods rather than functions
+If we apply the \csharp-idiomatic syntactic sugar to the example from figure \ref{fig:objects:rectangle:lib} we get figure \ref{fig:objects:rectangle:sugar}.
 
 % example
+\begin{figure}[tbp]
+  \inputminted[fontsize=\footnotesize]{csharp}{../src/csharp/objects/rectangle_sugar/Rectangle.cs}
+  \caption{Implementation of a \classname{Rectangle} using classes.}
+  \label{fig:objects:rectangle:sugar}
+\end{figure}
 
 % the constructor
 
