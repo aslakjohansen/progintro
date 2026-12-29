@@ -1,4 +1,4 @@
-Rectangle r = new Rectangle {CenterX=1 , CenterY=2, Width=3, Height=4};
+Rectangle r = new Rectangle {CenterX=1, CenterY=2, Width=3, Height=4};
 Console.WriteLine(rectangle_area(r));
 Console.WriteLine(rectangle_circumference(r));
 
