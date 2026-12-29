@@ -20,13 +20,13 @@ Note how all the functions have names that start with \funcname{rectangle\_} and
 Sometimes, \idx{syntax}{Syntax} is added to a language in order to make common operations more paletable. Such syntax is called \defi{syntactic sugar}{Syntactic sugar}. It provides little to no functional benefit, but does make routine work a little more enjoyable.
 
 % methods rather than functions
-If we apply the \csharp-idiomatic syntactic sugar to the example from figure \ref{fig:objects:rectangle:lib} we get figure \ref{fig:objects:rectangle:sugar}. Let's take a look at what has happened:
+If we apply the \csharp-\idx{idiomatic}{Idiomatic} syntactic sugar to the example from figure \ref{fig:objects:rectangle:lib} we get figure \ref{fig:objects:rectangle:sugar}. Let's take a look at what has happened:
 \begin{enumerate}
-  \item Functions have been moved inside the class body.
-  \item The functions are no longer named after the type they operate on, and are now named using Pascal Case.
-  \item Functions have gained to \keywordname{public} annotation. Until section \ref{naming:vismod}, we will just accept that this keyowrd is needed.
-  \item The syntax for calling the method uses the dot operator to specify that we are looking up the function definition referenced through the variable. When the function is called through the context of a data struction like this, we refer to it as a method. From this point onwards, almost all the functions that we care about are methods.
-  \item The first parameter of each function has become implicit in the signature and body. In other words, it does not appear in the signature, and all fields available through the reference are now directly available within the function body.
+  \item \idx{Functions}{Function} have been moved inside the class \idx{body}{Body!Of class}.
+  \item The functions are no longer named after the type they operate on, and are now named using \idx{Pascal Case}{Pascal case}.
+  \item Functions have gained to \keywordname{public} \idx{annotation}{Annotation}. Until section \ref{naming:vismod}, we will just accept that this keyword is needed.
+  \item The syntax for calling the method uses the \idx{dot operator}{Dot operator} to specify that we are looking up the function definition referenced through the variable. When the function is called through the context of a data struction like this, we refer to it as a \defi{method}{Method}. From this point onwards, almost all the functions that we care about are methods.
+  \item The first \idx{parameter}{Parameter} of each function has become implicit in the \idx{signature}{Signature} and \idx{body}{Body!Of function}. In other words, it does not appear in the signature, and all fields available through the reference are now directly available within the function body.
 \end{enumerate}
 
 % example
