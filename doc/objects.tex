@@ -2,7 +2,7 @@
 \label{sec:objects}
 
 % working with structs
-Many languages use structs for organizing data. It is convenient to pass a reference to a struct as argument to a function. Often, but not always, these functions are made to work on a single struct. Historically, the reference to that struct has been passed as the first argument. Imagine that we want to be able to represent rectangles. The program in figure \ref{fig:objects:rectangle:lib} shows how a rectangle can be defined and functions can be used to associate functionality to rectangles. Note how all the functions have names that start with \funcname{rectangle\_} and take a \typename{Rectangle} as first parameter.
+Many languages use structs for organizing data. It is convenient to pass a reference to a struct as argument to a function. Often, but not always, these functions are made to work on a single struct. Historically, the reference to that struct has been passed as the first argument. Imagine that we want to be able to represent rectangles. The program in figure \ref{fig:objects:rectangle:lib} shows how a rectangle can be defined and functions can be used to associate functionality to rectangles. 
 
 % example[rectangle]: reference as parameter to functions associated with a struct
 \begin{figure}[tbp]
@@ -12,6 +12,7 @@ Many languages use structs for organizing data. It is convenient to pass a refer
 \end{figure}
 
 % the struct is a context: one context for each object, note that all the functions take a rectangle as a first argument
+Note how all the functions have names that start with \funcname{rectangle\_} and take a \typename{Rectangle} as first parameter. That \typename{Rectangle} functions as a context for the function. Through this reference, the function can access the state of the struct. It can read date from and write data to this struct.
 
 \section{Syntactic Sugar}
 
