@@ -43,7 +43,7 @@ One more thing has changed: a so-called \idx{constructor}{Constructor} has been 
 
 \begin{enumerate}
   \descitem{Memory Allocation:} In the right-hand side of the assignment of line 1 of figure \ref{fig:objects:rectangle:sugar} applies the \keywordname{new} keyword. It determines how much memory is needed to store a rectange and instructs the memory allocater to find this amount of contiguous memory.
-  \descitem{Construction:}
+  \descitem{Construction:} A reference to that allocation is then handed over to the constructor that has the correct signature. The constructor then initializes the member variables (i.e., the fields declared under the class) so that they combined represent a valid state.
   \descitem{Use:}
   \descitem{End of Reacability:}
   \descitem{Destruction:}
